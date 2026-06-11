@@ -178,7 +178,7 @@ function StaffSection({ staff, setStaff, grouped, schedule }) {
       <div className="btn-row">
         <input
           value={newName}
-          placeholder="Name (e.g. Lydia)"
+          placeholder="Name (e.g. Jane Doe)"
           onChange={(e) => setNewName(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && addStaff()}
         />
@@ -274,6 +274,20 @@ function AssignmentForm({ grouped, schedule, onAdd }) {
 
   const isBreak = kind === 'Break';
 
+  // Which schedule categories each assignment type can pull from.
+  const showsType = (kindValue, scheduleType) => {
+    if (kindValue === 'Duty') return scheduleType === 'Duty';
+    if (kindValue === 'Cover' || kindValue === 'Support') return scheduleType !== 'Duty';
+    return true; // Other: no filter
+  };
+  const visibleGroups = grouped.filter(({ type }) => showsType(kind, type));
+
+  const pickKind = (value) => {
+    setKind(value);
+    const entry = blockIdx === '' ? null : schedule[Number(blockIdx)];
+    if (entry && !showsType(value, entry.type)) setBlockIdx('');
+  };
+
   const pickBlock = (value) => {
     setBlockIdx(value);
     if (value === '') return;
@@ -282,7 +296,6 @@ function AssignmentForm({ grouped, schedule, onAdd }) {
     setTarget(targetFor(entry));
     setStartText(formatTime(entry.start));
     setEndText(formatTime(entry.end));
-    if (entry.type === 'Duty' && kind !== 'Support') setKind('Duty');
   };
 
   const setStart = (text) => {
@@ -320,7 +333,7 @@ function AssignmentForm({ grouped, schedule, onAdd }) {
       <div className="form-row">
         <label>
           Type
-          <select value={kind} onChange={(e) => setKind(e.target.value)}>
+          <select value={kind} onChange={(e) => pickKind(e.target.value)}>
             {KINDS.map((k) => <option key={k}>{k}</option>)}
           </select>
         </label>
@@ -332,7 +345,7 @@ function AssignmentForm({ grouped, schedule, onAdd }) {
               <option value="">
                 {schedule.length ? 'Choose from schedule…' : 'No schedule loaded — see step 1'}
               </option>
-              {grouped.map(({ type, groups }) =>
+              {visibleGroups.map(({ type, groups }) =>
                 groups.map(({ group, entries }) => (
                   <optgroup key={`${type}|${group}`} label={`${type} — ${group}`}>
                     {entries.map((entry) => (
@@ -352,7 +365,7 @@ function AssignmentForm({ grouped, schedule, onAdd }) {
             Where / who
             <input
               value={target}
-              placeholder="e.g. Grade 1 – Chaney"
+              placeholder="e.g. Grade 1 – Smith"
               onChange={(e) => setTarget(e.target.value)}
             />
           </label>
@@ -430,7 +443,7 @@ function ChartSection({ staff, schedule, chartTitle, setChartTitle }) {
         <input
           className="grow"
           value={chartTitle}
-          placeholder="Chart heading (e.g. Worthington ES — Sub Coverage)"
+          placeholder="Chart heading (e.g. Lincoln ES — Sub Coverage)"
           onChange={(e) => setChartTitle(e.target.value)}
         />
         <button onClick={() => window.print()} disabled={!staff.length}>Print</button>
