@@ -229,7 +229,7 @@ function StaffCard({ person, grouped, schedule, onChange, onRemove }) {
               <span className={`tag tag-${a.kind.toLowerCase()}`}>{a.kind}</span>
               <span className="a-label">
                 {a.kind === 'Break'
-                  ? a.note || 'Break'
+                  ? a.note
                   : [a.target, a.note].filter(Boolean).join(' — ')}
               </span>
               <span className="a-time">{formatRange(a.start, a.end)}</span>
