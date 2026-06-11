@@ -60,6 +60,30 @@ export default function App() {
         </p>
       </header>
 
+      <section className="card no-print">
+        <h2>Steps to use this tool</h2>
+        <ol className="how-to">
+          <li>
+            <strong>Load your school&rsquo;s schedule.</strong> Upload your schedule CSV in
+            step 1 (or download the template and fill it in once &mdash; it can be reused
+            every day).
+          </li>
+          <li>
+            <strong>Add today&rsquo;s coverage staff.</strong> In step 2, add each sub, para,
+            or specialist providing coverage by name.
+          </li>
+          <li>
+            <strong>Build each person&rsquo;s day.</strong> Pick a type (cover, support,
+            duty, or break), choose a block from the dropdown &mdash; times fill in
+            automatically &mdash; and click <em>Add block</em>.
+          </li>
+          <li>
+            <strong>Print or export.</strong> The chart in step 3 updates as you go. Print
+            it or download it as a CSV when you&rsquo;re done.
+          </li>
+        </ol>
+      </section>
+
       <ScheduleSection
         schedule={schedule}
         errors={scheduleErrors}

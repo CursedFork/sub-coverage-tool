@@ -47,6 +47,22 @@
   margin: 0.25rem 0 0.75rem;
 }
 
+.how-to {
+  margin: 0.5rem 0 0;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.how-to li {
+  line-height: 1.45;
+}
+
+.how-to li::marker {
+  font-weight: 700;
+  color: var(--accent);
+}
+
 .optional {
   color: var(--muted);
   font-weight: normal;
